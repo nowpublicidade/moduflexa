@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { Poppins, Jost } from "next/font/google";
+import { TrackingScripts } from "@/components/analytics/tracking-scripts";
 import { crmScript, siteConfig } from "@/data/site";
 import "./globals.css";
 
@@ -62,6 +63,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           data-client-id={crmScript.clientId}
           strategy="afterInteractive"
         />
+
+        <TrackingScripts />
       </body>
     </html>
   );

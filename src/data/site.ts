@@ -8,6 +8,12 @@ export const siteConfig = {
   instagram: "https://www.instagram.com/moduflexa/",
 };
 
+// IDs de mensuração fornecidos pelo cliente (Meta Pixel e Google Analytics 4).
+export const tracking = {
+  metaPixelId: "517991158551582",
+  googleAnalyticsId: "G-NSHP8XBDYK",
+};
+
 // Script de captura de lead/CRM fornecido pelo cliente
 // (design_handoff_moduflexa_onepage/README.md, pendência #1).
 export const crmScript = {
