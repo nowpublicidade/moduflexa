@@ -10,7 +10,7 @@ export const siteConfig = {
 
 // IDs de mensuração fornecidos pelo cliente (Meta Pixel e Google Analytics 4).
 export const tracking = {
-  metaPixelId: "517991158551582",
+  metaPixelId: "1068887575663120",
   googleAnalyticsId: "G-NSHP8XBDYK",
 };
 
