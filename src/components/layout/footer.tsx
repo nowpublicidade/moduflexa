@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { buildWhatsappHref, stores } from "@/data/stores";
-import { siteConfig } from "@/data/site";
+import { contact, siteConfig } from "@/data/site";
 import { withBasePath } from "@/lib/base-path";
 
 const navItems = [
@@ -63,16 +63,14 @@ export function Footer() {
             <span className="text-sm">
               {store.name} — {store.city}/{store.state}
             </span>
-            {store.whatsapp ? (
-              <a
-                href={buildWhatsappHref(store.whatsapp)}
-                target="_blank"
-                rel="noreferrer"
-                className="text-sm hover:text-white"
-              >
-                WhatsApp (11) 93623-3568
-              </a>
-            ) : null}
+            <a
+              href={buildWhatsappHref(contact.whatsapp)}
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm hover:text-white"
+            >
+              WhatsApp {contact.whatsappLabel}
+            </a>
           </div>
 
           <div className="flex flex-col gap-3">

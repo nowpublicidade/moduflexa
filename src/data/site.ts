@@ -8,6 +8,13 @@ export const siteConfig = {
   instagram: "https://www.instagram.com/moduflexa/",
 };
 
+// Contato geral do site (botão flutuante e rodapé). O WhatsApp da unidade
+// Perdizes continua em data/stores.ts.
+export const contact = {
+  whatsapp: "555499575487",
+  whatsappLabel: "(54) 9957-5487",
+};
+
 // IDs de mensuração fornecidos pelo cliente (Meta Pixel e Google Analytics 4).
 export const tracking = {
   metaPixelId: "1068887575663120",

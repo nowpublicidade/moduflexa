@@ -14,11 +14,9 @@ import { Products } from "@/components/sections/products";
 import { Stores } from "@/components/sections/stores";
 import { Contact } from "@/components/sections/contact";
 import { WhatsappButton } from "@/components/ui/whatsapp-button";
-import { stores } from "@/data/stores";
+import { contact } from "@/data/site";
 
 export default function Home() {
-  const store = stores[0];
-
   return (
     <>
       <a
@@ -44,7 +42,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-      {store.whatsapp ? <WhatsappButton whatsapp={store.whatsapp} /> : null}
+      <WhatsappButton whatsapp={contact.whatsapp} />
     </>
   );
 }
