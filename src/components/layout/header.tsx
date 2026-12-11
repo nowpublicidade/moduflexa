@@ -17,11 +17,22 @@ const navItems = [
 const ctaHref = "#unidades";
 const ctaLabel = "Encontre uma unidade";
 
+type HeaderProps = {
+  /**
+   * Páginas internas não têm o hero fotográfico: sem ele, useHeaderState
+   * nunca acha #inicio e o header ficaria permanentemente no estado
+   * transparente — logo e links brancos sobre fundo claro, ou seja,
+   * invisíveis. Nessas páginas o estado sólido é o único correto.
+   */
+  alwaysSolid?: boolean;
+};
+
 // Dois estados por scroll (README §1): transparente sobre o hero, sólido
 // depois. useHeaderState decide o limiar (alturaDoHero - 120); aqui só
 // aplicamos as classes correspondentes.
-export function Header() {
-  const solid = useHeaderState("inicio");
+export function Header({ alwaysSolid = false }: HeaderProps = {}) {
+  const scrolled = useHeaderState("inicio");
+  const solid = alwaysSolid || scrolled;
 
   return (
     <>
@@ -47,7 +58,7 @@ export function Header() {
       >
         <Container className="h-full">
           <div className="flex h-full items-center justify-between">
-            <a href="#inicio" className="relative block h-[clamp(36px,4.4vw,52px)] shrink-0 w-[220px]">
+            <a href={alwaysSolid ? "/" : "#inicio"} className="relative block h-[clamp(36px,4.4vw,52px)] shrink-0 w-[220px]">
               <Image
                 src={withBasePath("/brand/logo-light.png")}
                 alt="Moduflexa"
@@ -73,7 +84,7 @@ export function Header() {
                 {navItems.map((item) => (
                   <li key={item.href}>
                     <a
-                      href={item.href}
+                      href={alwaysSolid ? `/${item.href}` : item.href}
                       className="text-[13px] font-medium tracking-[0.04em] transition-colors hover:text-brand-orange"
                       style={{
                         color: solid
@@ -89,7 +100,7 @@ export function Header() {
             </nav>
 
             <a
-              href={ctaHref}
+              href={alwaysSolid ? `/${ctaHref}` : ctaHref}
               className="hidden min-h-11 items-center justify-center rounded-pill border px-5 text-[13px] font-semibold transition-colors hover:border-brand-orange hover:bg-brand-orange hover:text-white md:inline-flex"
               style={{
                 borderColor: solid
@@ -102,7 +113,15 @@ export function Header() {
             </a>
 
             <div style={{ color: solid ? "var(--color-brand-navy)" : "#fff" }}>
-              <MobileMenu items={navItems} ctaHref={ctaHref} ctaLabel={ctaLabel} />
+              <MobileMenu
+                items={
+                  alwaysSolid
+                    ? navItems.map((i) => ({ ...i, href: `/${i.href}` }))
+                    : navItems
+                }
+                ctaHref={alwaysSolid ? `/${ctaHref}` : ctaHref}
+                ctaLabel={ctaLabel}
+              />
             </div>
           </div>
         </Container>

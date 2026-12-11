@@ -22,7 +22,7 @@ const store = stores[0];
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <Header />
+      <Header alwaysSolid />
       <main id="main-content" className="bg-white">
         <Container>
           <div
